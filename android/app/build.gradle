@@ -16,8 +16,23 @@ android {
             ignoreAssetsPattern = '!.svn:!.git:!.ds_store:!*.scc:.*:!CVS:!thumbs.db:!picasa.ini:!*~'
         }
     }
+    signingConfigs {
+        release {
+            // Solo se usa en GitHub Actions: los valores vienen de los secrets del repo.
+            def keystorePath = System.getenv("MYBUDGET_KEYSTORE_PATH")
+            if (keystorePath) {
+                storeFile = file(keystorePath)
+                storePassword = System.getenv("MYBUDGET_KEYSTORE_PASSWORD")
+                keyAlias = System.getenv("MYBUDGET_KEY_ALIAS")
+                keyPassword = System.getenv("MYBUDGET_KEY_PASSWORD")
+            }
+        }
+    }
     buildTypes {
         release {
+            if (System.getenv("MYBUDGET_KEYSTORE_PATH")) {
+                signingConfig = signingConfigs.release
+            }
             minifyEnabled false
             proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
         }
