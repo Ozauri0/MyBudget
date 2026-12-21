@@ -3,7 +3,11 @@ name: APK debug de Android
 on:
   push:
     branches: [main]
+    tags: ['v*']
   workflow_dispatch:
+
+permissions:
+  contents: write
 
 jobs:
   build:
@@ -42,3 +46,15 @@ jobs:
           name: mybudget-debug-apk
           path: android/app/build/outputs/apk/debug/*.apk
           retention-days: 30
+
+      - name: Publicar release (solo en tags v*)
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          cp android/app/build/outputs/apk/debug/app-debug.apk "MyBudget-${TAG}-debug.apk"
+          gh release create "$TAG" "MyBudget-${TAG}-debug.apk" \
+            --title "MyBudget ${TAG} (build debug)" \
+            --prerelease \
+            --notes "APK debug de MyBudget ${TAG}, compilado con Capacitor 8 y API 36. Sirve para instalar y probar en un teléfono Android; no es para subir a Google Play (no está firmado con la clave de release). Si tienes instalada la versión de release, Android pide desinstalarla primero, y eso borra los datos locales: exporta un respaldo antes."
