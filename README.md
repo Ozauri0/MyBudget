@@ -18,7 +18,7 @@
 
 - **Angular 19** - Framework de frontend
 - **Ionic 7** - Framework para aplicaciones móviles híbridas
-- **Capacitor 7** - Compilación nativa y acceso a APIs nativas
+- **Capacitor 8** - Compilación nativa y acceso a APIs nativas
 - **SQLite** - Base de datos local
 - **ECharts 5** - Visualización de datos y gráficos
 - **RxJS** - Programación reactiva para manejo de eventos
@@ -35,9 +35,9 @@
 
 ### Requisitos
 
-- Node.js (v16 o superior)
+- Node.js (v22 o superior)
 - npm (v7 o superior)
-- Android Studio (para compilar para Android)
+- Android Studio Otter 2025.2.1 o superior y JDK 21 (para compilar para Android)
 - Xcode (para compilar para iOS, solo disponible en macOS)
 
 ### Instalación
